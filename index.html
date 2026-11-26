@@ -1,65 +1,60 @@
-<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hangar Shift · Hachiware</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Little Cuties Sortie</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0d151a;color:#f4efe5;font:16px/1.5 system-ui,sans-serif}main{max-width:1230px;margin:auto;padding:24px clamp(14px,4vw,52px)}header,.bar,.controls,.head,.footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid #354148;padding-bottom:14px}.brand{font-weight:800;letter-spacing:.08em}.mark{color:#ffb653}button{background:#26343c;color:#f4efe5;border:1px solid #53636a;border-radius:5px;padding:9px 15px;font:600 14px system-ui;cursor:pointer}button:focus-visible,canvas:focus-visible{outline:3px solid #ffbc62;outline-offset:3px}button.primary{background:#f8b552;color:#211708;border-color:#f8b552}h1{font:600 clamp(32px,5vw,60px)/1.08 Georgia,serif;margin:24px 0 8px}.head p{margin:0 0 16px;color:#b5c0c3}.bay{font:600 13px monospace;color:#f6bf76}.scene{border:1px solid #40505a;border-radius:8px;overflow:hidden;background:#18222a}.bar{background:#202c33;padding:11px 16px;font:600 13px monospace;letter-spacing:.04em}.state{color:#ffd294}canvas{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair}.controls{padding:14px 16px;border-top:1px solid #40505a}.controls span{flex:1;min-width:180px}.footer{justify-content:flex-start;align-items:stretch;margin-top:16px}.card{border:1px solid #35434b;border-radius:6px;background:#172228;display:flex;align-items:center;gap:14px;padding:12px 16px;flex:1;min-width:240px}.card canvas{width:58px;height:58px;border-radius:6px;cursor:default}.card b,.card small{display:block}.card small{color:#b4c1c6}details{margin:12px 0}summary{cursor:pointer;color:#e6bf87}details img{max-width:100%;max-height:70vh;display:block;margin:10px auto}button[hidden]{display:none}
+:root{color-scheme:dark;--paper:#f0e7cf;--dim:#b9c1ac;--line:#475446;--mint:#c3ed9b;--rust:#ec9b78}*{box-sizing:border-box}body{margin:0;background:#17201d;color:var(--paper);font:16px/1.46 "Trebuchet MS",system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:18px clamp(12px,3vw,34px) 38px}header,.row,.actions,.top,.head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{padding-bottom:13px;border-bottom:1px solid var(--line);font:700 12px monospace;letter-spacing:.12em}header i{display:inline-block;width:12px;height:12px;background:var(--mint);transform:rotate(45deg);margin:0 10px 0 3px}button{font:inherit;color:inherit;border:1px solid var(--line);background:#28342d;border-radius:4px;padding:8px 13px;cursor:pointer}button:hover{border-color:var(--paper)}button:focus-visible{outline:3px solid #ffd572;outline-offset:2px;z-index:2}button:disabled{opacity:.48;cursor:default}.primary{background:var(--mint);color:#1a291a;font-weight:800}.hero{display:grid;grid-template-columns:1fr 1.05fr;border-bottom:1px solid var(--line);align-items:stretch}.hero>div{padding:28px 16px 22px 0}.hero figure{margin:0;min-height:210px;background:linear-gradient(90deg,#17201d,transparent 24%),url('concept-artworks/05.jpg') center top/100% auto no-repeat}.tag,small{font:700 12px monospace;letter-spacing:.08em;color:var(--mint)}h1,h2,h3,p{margin:0}h1{font:700 clamp(42px,6vw,76px)/.98 Georgia,serif;letter-spacing:-.055em;margin:10px 0}h2{font:600 28px/1.1 Georgia,serif}h3{font-size:18px}p{color:var(--dim)}.head{margin:22px 0 14px}.roster{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card{text-align:left;padding:0;overflow:hidden;position:relative;background:#243029}.card[aria-pressed=true]{border:2px solid var(--mint)}.art{display:block;aspect-ratio:1.65;background-color:#a9acb2;background-size:148% auto;background-position:1% 7%}.card strong,.card .desc{display:block;padding:8px 11px 0}.card .desc{padding:2px 11px 13px;color:#c6cfbe;font-size:14px}.tick{position:absolute;top:8px;right:8px;background:#17201d;color:var(--mint);border:1px solid #758470;padding:1px 6px;border-radius:2px}.launch{margin-top:16px}.mission{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(235px,.8fr);gap:18px}.panel{border:1px solid var(--line);padding:14px;background:#1d2923;border-radius:5px}.board{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:12px 0}.cell{position:relative;aspect-ratio:1;border:1px solid #48564a;background:#334238;padding:0;display:grid;place-items:center;border-radius:2px}.cell:nth-child(even){background-color:#39483c}.cell.wall{background:repeating-linear-gradient(135deg,#475047 0 5px,#303932 5px 10px);border-color:#596255}.cell.exit{background:#476455}.cell.warn:after{content:"";position:absolute;inset:2px;border:2px dashed var(--rust);pointer-events:none}.cell.reach{box-shadow:inset 0 0 0 2px #b5d991}.cell.active{outline:2px solid #fff2c9;outline-offset:0}.badge{width:78%;height:78%;border-radius:40%;border:2px solid var(--mint);background-size:370% auto;background-position:5% 5%;box-shadow:0 2px 5px #0008}.cell .coord{position:absolute;top:1px;left:3px;font:9px monospace;color:#b7c0ad}.sig{font-size:clamp(16px,3vw,31px);color:#ffdd8e}.exit .sig{color:#d1f3b2}.legend,.sub{font-size:13px;color:var(--dim)}.unit{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:8px 0;padding:7px}.unit[aria-pressed=true]{border-color:var(--mint)}.unit .badge{width:43px;height:43px;flex:none}.unit b,.unit span{display:block}.actions{justify-content:flex-start;margin:12px 0 8px}.actions button{font-size:14px}.actions button[aria-pressed=true]{background:var(--mint);color:#152418}.event{min-height:3em;color:#f4d09a;margin:10px 0}.wide{width:100%}.end{margin:12px 0;color:var(--mint)}details{margin:12px 0;color:var(--dim)}summary{cursor:pointer}.smallbtn{font-size:13px}[hidden]{display:none!important}@media(max-width:680px){.hero{grid-template-columns:1.2fr 1fr}.hero figure{min-height:150px;background-size:auto 155%;background-position:center top}.hero>div{padding:20px 0}.roster{grid-template-columns:repeat(2,1fr)}.mission{grid-template-columns:1fr;gap:8px}.panel{padding:10px}.board{gap:2px}.cell .coord{font-size:8px}.hero p{font-size:14px}h1{font-size:41px}}
 </style>
-<main><header><span class="brand"><span class="mark">▧</span> HANGAR SHIFT</span><button id="language">繁體中文</button></header>
-<div class="head"><div><h1 id="title"></h1><p id="subtitle"></p></div><span class="bay">BAY 02 / HT-HCW-01</span></div>
-<section class="scene"><div class="bar"><span id="view"></span><span class="state" id="state" role="status"></span></div>
-<canvas id="field" width="1100" height="600" tabindex="0" aria-describedby="instruction"></canvas>
-<div class="controls"><span id="instruction"></span><button class="primary" id="action"></button><button id="reset" hidden></button></div></section>
-<div class="footer"><div class="card"><canvas id="portrait" width="100" height="100"></canvas><div><b id="pilot"></b><small id="radio"></small></div></div>
-<div class="card"><div><b id="controlsTitle"></b><small id="help"></small></div></div></div>
-<details><summary id="reference"></summary><img src="concept-artworks/02_b.jpg" alt="Hachiware mech turnaround and shoulder armor reference"></details></main>
+<main><header><span><i></i>LITTLE CUTIES / SORTIE</span><button id="lang" class="smallbtn"></button></header><section id="setup"><div class="hero"><div><small id="op"></small><h1 id="name"></h1><p id="premise"></p></div><figure aria-hidden="true"></figure></div><div class="head"><h2 id="pick"></h2><span id="count"></span></div><div class="roster" id="roster"></div><div class="row launch"><p id="strategy"></p><button id="launch" class="primary"></button></div></section>
+<section id="play" hidden><div class="head"><div><small id="op2"></small><h2 id="missionName"></h2></div><button id="back" class="smallbtn"></button></div><div class="mission"><div class="panel"><div class="top"><b id="round"></b><small id="progress"></small></div><div id="board" class="board" role="group"></div><div class="legend" id="legend"></div></div><aside class="panel"><small id="teamTitle"></small><div id="team"></div><div id="actions" class="actions"></div><p id="advice" class="sub"></p><div class="event" id="event" role="status"></div><h2 class="end" id="result"></h2><button class="primary wide" id="advance"></button><details><summary id="how"></summary><p id="rules"></p></details></aside></div></section></main>
 <script>
 'use strict';
-const el=id=>document.getElementById(id),field=el('field'),ctx=field.getContext('2d');
-const copy=[
-['Hachiware’s repair shift','Refit the blue trooper’s shoulder arm.','Hangar camera','Job briefing','Take the crane controls when you’re ready.','Start shift','Restart','Pilot · Hachiware','“I’m ready when you are!”','Crane controls','Drag anywhere in the camera view, or focus it and use the arrow keys.','Crane active','Move the arm’s crosshair into the amber socket. Let the load settle.','Seat arm','Aligned · ready','Hold still for a moment.','Bring the two crosshairs together.','Arm seated','The joint is locked. Ask Hachiware to test the repair.','Test joint','Shift complete','Hachiware waves back. The shoulder passed its test.','Play again','“Look! I can wave again!”','Shoulder socket','“Easy does it…”','Images could not load. Reopen the complete game file.','Working view of the crane and shoulder socket'],
-['小八的維修班','把藍色機甲的手臂裝回肩座。','機庫攝影機','工單簡報','準備好就接手吊車。','開始值班','重新開始','駕駛員 · 小八','「我準備好了！」','吊車操作','在畫面上拖曳，或點選畫面後使用方向鍵。','吊車運作中','將手臂的準星對準琥珀色肩座，等吊臂穩定。','接合手臂','已對準 · 可以接合','稍等一下，讓吊臂穩定。','請讓兩個準星重合。','手臂已接合','關節已鎖定。請小八測試手臂。','測試關節','維修完成','小八向你揮手，肩部關節測試成功。','再玩一次','「你看！我又可以揮手了！」','肩部接座','「慢慢來……」','圖片載入失敗，請重新開啟完整遊戲檔。','吊車與肩座操作畫面']];
-let lang=0,phase='loading',ready=false,hint=null,elapsed=0,drag=null,last=0,assets;
-const socket={x:635,y:265},target={},arm={},keys=new Set();
-const t=i=>copy[lang][i],set=(id,v)=>el(id).textContent=v;
-function labels(){
- const states={loading:3,brief:3,rig:ready?14:11,locked:17,done:20,error:3};
- set('title',t(0));set('subtitle',t(1));set('view',t(2));set('state',t(states[phase]));set('instruction',t(hint??({rig:12,locked:18,done:21,error:26}[phase]??4)));
- set('action',t(({rig:13,locked:19,done:22})[phase]??5));el('action').disabled=['error','loading'].includes(phase);
- set('reset',t(6));el('reset').hidden=!['rig','locked'].includes(phase);set('pilot',t(7));set('radio',t(phase==='done'?23:phase==='rig'?25:8));set('controlsTitle',t(9));set('help',t(10));set('reference',lang?'查看機甲設定圖':'Open the mech reference sheet');field.setAttribute('aria-label',t(27));set('language',lang?'English':'繁體中文');document.documentElement.lang=lang?'zh-Hant':'en';
-}
-function start(){phase='rig';hint=null;ready=false;elapsed=0;drag=null;keys.clear();Object.assign(target,{x:866,y:173});Object.assign(arm,target,{vx:0,vy:0});labels();field.focus({preventScroll:true})}
-el('action').onclick=()=>{if(phase==='brief'||phase==='done')return start();if(phase==='rig'){if(!ready){hint=Math.hypot(arm.x-socket.x,arm.y-socket.y)>16?16:15;labels();return}phase='locked';drag=null;keys.clear();arm.x=socket.x;arm.y=socket.y}else if(phase==='locked'){phase='done';elapsed=0}hint=null;labels()};
-el('reset').onclick=start;el('language').onclick=()=>{lang=1-lang;labels()};
-function point(e){const r=field.getBoundingClientRect();return{x:(e.clientX-r.left)*1100/r.width,y:(e.clientY-r.top)*600/r.height}}
-field.onpointerdown=e=>{if(phase!=='rig')return;field.focus();field.setPointerCapture(e.pointerId);const p=point(e);drag={id:e.pointerId,x:p.x-target.x,y:p.y-target.y}};
-field.onpointermove=e=>{if(!drag||drag.id!==e.pointerId||phase!=='rig')return;const p=point(e);target.x=p.x-drag.x;target.y=p.y-drag.y;limit()};
-field.onlostpointercapture=()=>drag=null;
-function limit(){target.x=Math.max(470,Math.min(920,target.x));target.y=Math.max(90,Math.min(338,target.y));if(hint!==null){hint=null;labels()}}
-field.onkeydown=e=>{if(phase==='rig'&&e.key.startsWith('Arrow')){e.preventDefault();keys.add(e.key)}};
-window.onkeyup=e=>keys.delete(e.key);field.onblur=()=>keys.clear();
-function step(dt){elapsed+=dt;if(phase!=='rig')return;
- const dx=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')),dy=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp'));
- if(dx||dy){target.x+=dx*dt*175;target.y+=dy*dt*175;limit()}
- for(const [p,v] of [['x','vx'],['y','vy']]){arm[v]+=((target[p]-arm[p])*36-arm[v]*5.8)*dt;arm[p]+=arm[v]*dt}
- const aligned=Math.hypot(arm.x-socket.x,arm.y-socket.y)<16&&Math.hypot(arm.vx,arm.vy)<9;
- if(aligned!==ready){ready=aligned;hint=null;labels()}}
-function ring(x,y,r,color){ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(x-r-6,y);ctx.lineTo(x+r+6,y);ctx.moveTo(x,y-r-6);ctx.lineTo(x,y+r+6);ctx.stroke()}
-function render(){
- const {scene,wall,body,part}=assets;
- if(phase==='brief'){ctx.drawImage(scene,0,400,1024,559,0,0,1100,600);return}
- ctx.drawImage(wall,0,0,1100,600);ctx.drawImage(body,0,0);
- const working=phase==='rig',x=arm.x,y=arm.y,angle=working?Math.max(-.13,Math.min(.13,-arm.vx/1900)):phase==='done'?-1.65*Math.sin(Math.min(elapsed,3)*Math.PI/3)**2:0;
- if(working){ctx.strokeStyle='#ac9a79';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(target.x+67,-8);ctx.lineTo(x+67,y-133);ctx.stroke();ring(socket.x,socket.y,23,ready?'#9effb8':'#ffbf62')}
- ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.drawImage(part,-20,-151);ctx.restore();
- if(working){ring(x,y,10,'#bcf4ff');ctx.font='bold 18px system-ui';const s=t(24),w=ctx.measureText(s).width;ctx.fillStyle='#101c24';ctx.fillRect(socket.x-w/2-8,socket.y+31,w+16,30);ctx.fillStyle='#ffcd7e';ctx.fillText(s,socket.x-w/2,socket.y+52)}
-}
-function layer(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
-async function loadArt(){const load=name=>new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src='concept-artworks/'+name+'.jpg'});const [scene,pilot]=await Promise.all([load('02_c'),load('02_a')]);
- const body=layer(665,600),b=body.getContext('2d');b.drawImage(scene,0,425,665,600,0,0,665,600);const fade=b.createLinearGradient(641,0,665,0);fade.addColorStop(0,'#000');fade.addColorStop(1,'transparent');b.globalCompositeOperation='destination-in';b.fillStyle=fade;b.fillRect(0,0,665,600);
- const wall=layer(1100,600),g=wall.getContext('2d');g.drawImage(scene,817,7,206,325,0,0,1100,600);g.fillStyle='#111b24aa';g.fillRect(0,0,1100,600);
- const part=layer(215,395),p=part.getContext('2d');p.translate(-665,-539);const outline=[[674,687],[686,638],[708,615],[745,589],[767,562],[783,550],[799,551],[820,567],[843,591],[862,623],[860,660],[846,697],[836,720],[845,740],[837,753],[847,775],[839,793],[851,807],[855,824],[848,839],[859,855],[860,875],[848,899],[836,909],[824,904],[812,927],[794,927],[779,916],[772,900],[757,913],[735,908],[717,891],[712,869],[718,840],[729,821],[724,801],[728,782],[720,771],[721,748],[701,733],[684,727]];
- p.beginPath();outline.forEach(([x,y],i)=>i?p.lineTo(x,y):p.moveTo(x,y));p.closePath();p.clip();p.drawImage(scene,0,0);
- assets={scene,body,wall,part};el('portrait').getContext('2d').drawImage(pilot,70,45,334,334,0,0,100,100);phase='brief';labels();
- function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;step(dt);render();requestAnimationFrame(frame)}requestAnimationFrame(frame)}
-labels();loadArt().catch(()=>{phase='error';labels()});
+const $=id=>document.getElementById(id);
+let zh=false;
+const T=(en,tw)=>zh?tw:en;
+const units=[
+ ['Chiikawa','吉伊卡哇','Bulwark','護盾','Shield the whole squad for this drone sweep.','為全隊抵擋本回合的無人機掃射。'],
+ ['Hachiware','小八','Scout','偵察','Guide a crew member to safety from two tiles away.','可從兩格外引導一名地勤撤離。'],
+ ['Usagi','烏薩奇','Jammer','干擾','Cancel the next sweep and hold the drones in place.','取消下次掃射，並讓無人機停在原位。'],
+ ['Momonga','小桃','Jumper','跳躍','Leap up to three tiles, clearing obstacles.','可跳越障礙，最遠三格。']
+];
+const tag=i=>units[i][zh?1:0],role=i=>units[i][zh?3:2],desc=i=>units[i][zh?5:4];
+const img=(i,s)=>'concept-artworks/0'+(i+1)+'_'+s+'.jpg';
+const art=(i,s)=>'url("'+img(i,s)+'")';
+const cols=7,size=42,exit=35,limit=8,rocks=new Set([3,10,15,16,19,24,29,33]);
+const patrols=[[4,11,18,25,32,25,18,11],[38,37,30,23,22,23,30,37]];
+const dist=(a,b)=>Math.abs(a%cols-b%cols)+Math.abs(Math.floor(a/cols)-Math.floor(b/cols));
+const pos=n=>String.fromCharCode(65+n%cols)+(Math.floor(n/cols)+1);
+let picks=[1,3],s=null,slot=0,mode='move',message=null;
+function begin(){s={team:picks.map((id,i)=>({id,p:[28,36][i],ap:2,hp:3,crew:false})),turn:1,phase:0,crew:[6,27],saved:0,shield:false,jam:false,end:''};slot=0;mode='move';message=null;draw()}
+function path(p,max){const seen=new Set([p]),q=[[p,0]],other=s.team.find(u=>u.p!==p);
+ for(let i=0;i<q.length;i++){const [n,d]=q[i];if(d===max)continue;for(const k of [n-7,n+7,n-1,n+1])if(k>=0&&k<size&&dist(k,n)===1&&!seen.has(k)&&!rocks.has(k)&&other?.p!==k){seen.add(k);q.push([k,d+1])}}
+ seen.delete(p);return seen}
+function targets(){const u=s.team[slot];if(s.end||!u.ap)return new Set();
+ if(mode==='move')return path(u.p,3);
+ if(mode==='skill'&&u.id===3)return new Set(Array.from({length:size},(_,k)=>k).filter(k=>dist(k,u.p)<=3&&!rocks.has(k)&&!s.team.some(v=>v.p===k)));
+ if(mode==='rescue'||mode==='skill'&&u.id===1)return new Set(s.crew.filter(k=>!u.crew&&dist(k,u.p)<=(mode==='rescue'?1:2)));
+ return new Set()}
+const say=(a,b)=>message=[a,b];
+function spend(){const u=s.team[slot];u.ap--;if(u.p===exit&&u.crew){u.crew=false;s.saved++;say('Crew member evacuated.','一名地勤已成功撤離。');if(s.saved===2)s.end='win'}mode='move'}
+function cellAct(k){const u=s.team[slot];if(targets().has(k)){if(mode==='rescue'||mode==='skill'&&u.id===1){s.crew=s.crew.filter(n=>n!==k);u.crew=true;say('Crew aboard. Return to A6.','地勤已登機，請返回 A6。')}else{u.p=k;say('Position confirmed.','已抵達指定位置。')}spend()}else{const i=s.team.findIndex(v=>v.p===k);if(i!==-1){slot=i;mode='move';message=null}else say('Choose an outlined tile for the selected action.','請選擇有淺綠色框線的格子。')}draw()}
+function command(m){const u=s.team[slot];if(!u.ap||s.end)return;
+ if(m==='skill'&&(u.id===0||u.id===2)){if(u.id===0)s.shield=true;else s.jam=true;say(u.id===0?'Squad shield armed.':'Drone sweep jammed.',u.id===0?'全隊護盾已啟動。':'已干擾無人機掃射。');spend()}
+ else{mode=m;message=null;if(!targets().size)say('No valid tile. Reposition or choose another action.','沒有可選的格子，請移動或改選其他行動。')}draw()}
+function danger(){const d=new Set();for(const route of patrols){const p=route[s.phase%route.length];for(let n=0;n<size;n++)if(dist(n,p)<=1&&!rocks.has(n))d.add(n)}return d}
+function endTurn(){if(s.end)return begin();const hits=[];if(!s.jam&&!s.shield){const d=danger();for(const u of s.team)if(d.has(u.p)){u.hp--;hits.push(u.id)}}
+ if(s.team.some(u=>u.hp<=0))s.end='hull';else if(s.turn===limit)s.end='time';
+ if(!s.end){s.turn++;if(!s.jam)s.phase++;s.team.forEach(u=>u.ap=2);slot=0;mode='move'}
+ if(hits.length){const en=hits.map(i=>units[i][0]).join(', '),tw=hits.map(i=>units[i][1]).join('、');say(en+' took 1 hull damage.',tw+' 的裝甲受損一點。')}else say('Squad clear.','全隊平安。');s.jam=s.shield=false;draw()}
+function btn(txt,fn){const b=document.createElement('button');b.textContent=txt;b.onclick=fn;return b}
+function draw(){document.documentElement.lang=zh?'zh-Hant':'en';$('lang').textContent=T('繁體中文','English');$('setup').hidden=!!s;$('play').hidden=!s;
+ const title=T('Glasshouse Run','溫室救援行動');$('op').textContent=$('op2').textContent=T('OPERATION 01  /  CREW RECOVERY','行動 01  /  地勤救援');$('name').textContent=$('missionName').textContent=title;
+ if(!s){$('premise').textContent=T('Two ground crew are stranded beyond the depot. Bring them home before the last transport leaves.','兩名地勤受困在補給站另一頭。請在最後一班運輸機起飛前，帶他們回家。');$('pick').textContent=T('Choose your squad','選擇出擊小隊');$('count').textContent=picks.length+' / 2';$('strategy').textContent=T('Field two mechs. Each can carry one passenger.','派出兩台機甲，每台可搭載一名乘客。');$('launch').textContent=T('Deploy squad →','小隊出擊 →');$('launch').disabled=picks.length!==2;
+ $('roster').replaceChildren(...units.map((_,i)=>{const b=btn('',()=>{if(picks.includes(i))picks=picks.filter(n=>n!==i);else picks=[...picks.slice(-1),i];draw()});b.className='card';b.setAttribute('aria-pressed',picks.includes(i));b.innerHTML='<span class="art"></span><span class="tick">'+(picks.includes(i)?'✓':'＋')+'</span><strong>'+tag(i)+' · '+role(i)+'</strong><span class="desc">'+desc(i)+'</span>';b.firstChild.style.backgroundImage=art(i,'b');return b}));return}
+ const u=s.team[slot],valid=targets(),d=danger();$('round').textContent=T('Turn ','回合 ')+s.turn+' / '+limit;$('progress').textContent=T('EVACUATED ','已撤離 ')+s.saved+' / 2';$('teamTitle').textContent=T('SQUAD COMMAND','小隊指揮');$('back').textContent=T('Squad selection','返回編隊');$('board').setAttribute('aria-label',T('Depot tactical map','補給站戰術地圖'));
+ $('board').replaceChildren(...Array.from({length:size},(_,k)=>{const v=s.team.find(a=>a.p===k),wall=rocks.has(k),crew=s.crew.includes(k),warn=d.has(k)&&!s.jam;const b=btn('',()=>cellAct(k));b.disabled=!!s.end;b.className='cell '+[wall?'wall':'',k===exit?'exit':'',warn?'warn':'',valid.has(k)?'reach':'',k===u.p?'active':''].join(' ');const info=[pos(k),v?tag(v.id):'',crew?T('crew','地勤'):'',wall?T('barrier','障礙'):'',k===exit?T('extraction','撤離區'):'',warn?T('incoming sweep','掃射區'):'',valid.has(k)?T('available','可選'):''].filter(Boolean).join(' · ');b.title=info;b.setAttribute('aria-label',info);b.innerHTML='<span class="coord">'+pos(k)+'</span>'+(v?'<span class="badge"></span>':'<b class="sig">'+(crew?'⚑':k===exit?'⇥':'')+'</b>');if(v)b.lastChild.style.backgroundImage=art(v.id,'a');return b}));
+ $('legend').textContent=T('⚑ Crew   ·   ⇥ Extraction A6   ·   Stripes = barrier   ·   Coral dashes = next sweep','⚑ 地勤　⇥ 撤離區 A6　斜紋：障礙　橘色虛線：下次掃射');$('team').replaceChildren(...s.team.map((v,i)=>{const b=btn('',()=>{slot=i;mode='move';message=null;draw()});b.className='unit';b.setAttribute('aria-pressed',i===slot);b.innerHTML='<span class="badge"></span><span><b>'+tag(v.id)+'</b><span class="sub">'+v.ap+' AP · '+T('Hull ','裝甲 ')+v.hp+'/3'+(v.crew?T(' · Crew aboard',' · 已載人'):'')+'</span></span>';b.firstChild.style.backgroundImage=art(v.id,'a');return b}));
+ const labels={move:T('Move','移動'),rescue:T('Pick up','救援'),skill:[T('Shield','護盾'),T('Guide crew','引導'),T('Jam sweep','干擾'),T('Leap','跳躍')][u.id]};
+ $('actions').replaceChildren(...Object.entries(labels).map(([k,v])=>{const b=btn(v,()=>command(k));b.setAttribute('aria-pressed',mode===k);b.disabled=!!s.end||!u.ap||(k==='skill'&&(u.id===0&&s.shield||u.id===2&&s.jam));return b}));
+ $('advice').textContent=s.end?'':!u.ap?T('Select your other mech or end the turn.','請選擇另一台機甲或結束回合。'):mode==='move'?T('Move up to 3 connected tiles for 1 AP.','消耗 1 AP，沿通路移動最多三格。'):mode==='rescue'?T('Select crew on or beside your tile.','選擇同格或相鄰格的地勤。'):desc(u.id);
+ $('event').textContent=message?message[zh?1:0]:T('Recover crew at G1 and G4. Return each passenger to A6.','營救 G1 與 G4 的地勤，將乘客送回 A6。');$('advance').textContent=s.end?T('Replay mission','重玩任務'):T('End turn →','結束回合 →');$('result').textContent=({win:T('Both crew are home.','全員平安返航。'),hull:T('Mission lost · mech disabled','任務失敗 · 機甲停機'),time:T('Transport departed.','運輸機已離開。')})[s.end]||'';
+ $('how').textContent=T('Field manual','戰地手冊');$('rules').textContent=T('Each mech gets 2 action points per turn. Move, use a specialty, or pick up one crew member. Enter A6 with a passenger to evacuate them. Drones hit every dashed tile for 1 damage when you end the turn. Keep both mechs operational and evacuate both passengers within 8 turns.','每台機甲每回合有 2 點行動點，可移動、使用專長或搭載一名地勤。載人進入 A6 即完成撤離。回合結束時，無人機對虛線格造成 1 點傷害。請在 8 回合內救出兩人，並維持兩台機甲運作。')}
+$('lang').onclick=()=>{zh=!zh;draw()};$('launch').onclick=begin;$('advance').onclick=endTurn;$('back').onclick=()=>{s=null;draw()};draw();
 </script></html>
