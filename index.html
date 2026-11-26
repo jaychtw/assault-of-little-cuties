@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hangar Shift · Hachiware</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d151a;color:#f4efe5;font:16px/1.5 system-ui,sans-serif}main{max-width:1230px;margin:auto;padding:24px clamp(14px,4vw,52px)}header,.bar,.controls,.head,.footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid #354148;padding-bottom:14px}.brand{font-weight:800;letter-spacing:.08em}.mark{color:#ffb653}button{background:#26343c;color:#f4efe5;border:1px solid #53636a;border-radius:5px;padding:9px 15px;font:600 14px system-ui;cursor:pointer}button:focus-visible,canvas:focus-visible{outline:3px solid #ffbc62;outline-offset:3px}button.primary{background:#f8b552;color:#211708;border-color:#f8b552}h1{font:600 clamp(32px,5vw,60px)/1.08 Georgia,serif;margin:24px 0 8px}.head p{margin:0 0 16px;color:#b5c0c3}.bay{font:600 13px monospace;color:#f6bf76}.scene{border:1px solid #40505a;border-radius:8px;overflow:hidden;background:#18222a}.bar{background:#202c33;padding:11px 16px;font:600 13px monospace;letter-spacing:.04em}.state{color:#ffd294}canvas{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair}.controls{padding:14px 16px;border-top:1px solid #40505a}.controls span{flex:1;min-width:180px}.footer{justify-content:flex-start;align-items:stretch;margin-top:16px}.card{border:1px solid #35434b;border-radius:6px;background:#172228;display:flex;align-items:center;gap:14px;padding:12px 16px;flex:1;min-width:240px}.card canvas{width:58px;height:58px;border-radius:6px;cursor:default}.card b,.card small{display:block}.card small{color:#b4c1c6}details{margin:12px 0}summary{cursor:pointer;color:#e6bf87}details img{max-width:100%;max-height:70vh;display:block;margin:10px auto}button[hidden]{display:none}
+</style>
+<main><header><span class="brand"><span class="mark">▧</span> HANGAR SHIFT</span><button id="language">繁體中文</button></header>
+<div class="head"><div><h1 id="title"></h1><p id="subtitle"></p></div><span class="bay">BAY 02 / HT-HCW-01</span></div>
+<section class="scene"><div class="bar"><span id="view"></span><span class="state" id="state" role="status"></span></div>
+<canvas id="field" width="1100" height="600" tabindex="0" aria-describedby="instruction"></canvas>
+<div class="controls"><span id="instruction"></span><button class="primary" id="action"></button><button id="reset" hidden></button></div></section>
+<div class="footer"><div class="card"><canvas id="portrait" width="100" height="100"></canvas><div><b id="pilot"></b><small id="radio"></small></div></div>
+<div class="card"><div><b id="controlsTitle"></b><small id="help"></small></div></div></div>
+<details><summary id="reference"></summary><img src="concept-artworks/02_b.jpg" alt="Hachiware mech turnaround and shoulder armor reference"></details></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),field=el('field'),ctx=field.getContext('2d');
+const copy=[
+['Hachiware’s repair shift','Refit the blue trooper’s shoulder arm.','Hangar camera','Job briefing','Take the crane controls when you’re ready.','Start shift','Restart','Pilot · Hachiware','“I’m ready when you are!”','Crane controls','Drag anywhere in the camera view, or focus it and use the arrow keys.','Crane active','Move the arm’s crosshair into the amber socket. Let the load settle.','Seat arm','Aligned · ready','Hold still for a moment.','Bring the two crosshairs together.','Arm seated','The joint is locked. Ask Hachiware to test the repair.','Test joint','Shift complete','Hachiware waves back. The shoulder passed its test.','Play again','“Look! I can wave again!”','Shoulder socket','“Easy does it…”','Images could not load. Reopen the complete game file.','Working view of the crane and shoulder socket'],
+['小八的維修班','把藍色機甲的手臂裝回肩座。','機庫攝影機','工單簡報','準備好就接手吊車。','開始值班','重新開始','駕駛員 · 小八','「我準備好了！」','吊車操作','在畫面上拖曳，或點選畫面後使用方向鍵。','吊車運作中','將手臂的準星對準琥珀色肩座，等吊臂穩定。','接合手臂','已對準 · 可以接合','稍等一下，讓吊臂穩定。','請讓兩個準星重合。','手臂已接合','關節已鎖定。請小八測試手臂。','測試關節','維修完成','小八向你揮手，肩部關節測試成功。','再玩一次','「你看！我又可以揮手了！」','肩部接座','「慢慢來……」','圖片載入失敗，請重新開啟完整遊戲檔。','吊車與肩座操作畫面']];
+let lang=0,phase='loading',ready=false,hint=null,elapsed=0,drag=null,last=0,assets;
+const socket={x:635,y:265},target={},arm={},keys=new Set();
+const t=i=>copy[lang][i],set=(id,v)=>el(id).textContent=v;
+function labels(){
+ const states={loading:3,brief:3,rig:ready?14:11,locked:17,done:20,error:3};
+ set('title',t(0));set('subtitle',t(1));set('view',t(2));set('state',t(states[phase]));set('instruction',t(hint??({rig:12,locked:18,done:21,error:26}[phase]??4)));
+ set('action',t(({rig:13,locked:19,done:22})[phase]??5));el('action').disabled=['error','loading'].includes(phase);
+ set('reset',t(6));el('reset').hidden=!['rig','locked'].includes(phase);set('pilot',t(7));set('radio',t(phase==='done'?23:phase==='rig'?25:8));set('controlsTitle',t(9));set('help',t(10));set('reference',lang?'查看機甲設定圖':'Open the mech reference sheet');field.setAttribute('aria-label',t(27));set('language',lang?'English':'繁體中文');document.documentElement.lang=lang?'zh-Hant':'en';
+}
+function start(){phase='rig';hint=null;ready=false;elapsed=0;drag=null;keys.clear();Object.assign(target,{x:866,y:173});Object.assign(arm,target,{vx:0,vy:0});labels();field.focus({preventScroll:true})}
+el('action').onclick=()=>{if(phase==='brief'||phase==='done')return start();if(phase==='rig'){if(!ready){hint=Math.hypot(arm.x-socket.x,arm.y-socket.y)>16?16:15;labels();return}phase='locked';drag=null;keys.clear();arm.x=socket.x;arm.y=socket.y}else if(phase==='locked'){phase='done';elapsed=0}hint=null;labels()};
+el('reset').onclick=start;el('language').onclick=()=>{lang=1-lang;labels()};
+function point(e){const r=field.getBoundingClientRect();return{x:(e.clientX-r.left)*1100/r.width,y:(e.clientY-r.top)*600/r.height}}
+field.onpointerdown=e=>{if(phase!=='rig')return;field.focus();field.setPointerCapture(e.pointerId);const p=point(e);drag={id:e.pointerId,x:p.x-target.x,y:p.y-target.y}};
+field.onpointermove=e=>{if(!drag||drag.id!==e.pointerId||phase!=='rig')return;const p=point(e);target.x=p.x-drag.x;target.y=p.y-drag.y;limit()};
+field.onlostpointercapture=()=>drag=null;
+function limit(){target.x=Math.max(470,Math.min(920,target.x));target.y=Math.max(90,Math.min(338,target.y));if(hint!==null){hint=null;labels()}}
+field.onkeydown=e=>{if(phase==='rig'&&e.key.startsWith('Arrow')){e.preventDefault();keys.add(e.key)}};
+window.onkeyup=e=>keys.delete(e.key);field.onblur=()=>keys.clear();
+function step(dt){elapsed+=dt;if(phase!=='rig')return;
+ const dx=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')),dy=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp'));
+ if(dx||dy){target.x+=dx*dt*175;target.y+=dy*dt*175;limit()}
+ for(const [p,v] of [['x','vx'],['y','vy']]){arm[v]+=((target[p]-arm[p])*36-arm[v]*5.8)*dt;arm[p]+=arm[v]*dt}
+ const aligned=Math.hypot(arm.x-socket.x,arm.y-socket.y)<16&&Math.hypot(arm.vx,arm.vy)<9;
+ if(aligned!==ready){ready=aligned;hint=null;labels()}}
+function ring(x,y,r,color){ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(x-r-6,y);ctx.lineTo(x+r+6,y);ctx.moveTo(x,y-r-6);ctx.lineTo(x,y+r+6);ctx.stroke()}
+function render(){
+ const {scene,wall,body,part}=assets;
+ if(phase==='brief'){ctx.drawImage(scene,0,400,1024,559,0,0,1100,600);return}
+ ctx.drawImage(wall,0,0,1100,600);ctx.drawImage(body,0,0);
+ const working=phase==='rig',x=arm.x,y=arm.y,angle=working?Math.max(-.13,Math.min(.13,-arm.vx/1900)):phase==='done'?-1.65*Math.sin(Math.min(elapsed,3)*Math.PI/3)**2:0;
+ if(working){ctx.strokeStyle='#ac9a79';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(target.x+67,-8);ctx.lineTo(x+67,y-133);ctx.stroke();ring(socket.x,socket.y,23,ready?'#9effb8':'#ffbf62')}
+ ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.drawImage(part,-20,-151);ctx.restore();
+ if(working){ring(x,y,10,'#bcf4ff');ctx.font='bold 18px system-ui';const s=t(24),w=ctx.measureText(s).width;ctx.fillStyle='#101c24';ctx.fillRect(socket.x-w/2-8,socket.y+31,w+16,30);ctx.fillStyle='#ffcd7e';ctx.fillText(s,socket.x-w/2,socket.y+52)}
+}
+function layer(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+async function loadArt(){const load=name=>new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src='concept-artworks/'+name+'.jpg'});const [scene,pilot]=await Promise.all([load('02_c'),load('02_a')]);
+ const body=layer(665,600),b=body.getContext('2d');b.drawImage(scene,0,425,665,600,0,0,665,600);const fade=b.createLinearGradient(641,0,665,0);fade.addColorStop(0,'#000');fade.addColorStop(1,'transparent');b.globalCompositeOperation='destination-in';b.fillStyle=fade;b.fillRect(0,0,665,600);
+ const wall=layer(1100,600),g=wall.getContext('2d');g.drawImage(scene,817,7,206,325,0,0,1100,600);g.fillStyle='#111b24aa';g.fillRect(0,0,1100,600);
+ const part=layer(215,395),p=part.getContext('2d');p.translate(-665,-539);const outline=[[674,687],[686,638],[708,615],[745,589],[767,562],[783,550],[799,551],[820,567],[843,591],[862,623],[860,660],[846,697],[836,720],[845,740],[837,753],[847,775],[839,793],[851,807],[855,824],[848,839],[859,855],[860,875],[848,899],[836,909],[824,904],[812,927],[794,927],[779,916],[772,900],[757,913],[735,908],[717,891],[712,869],[718,840],[729,821],[724,801],[728,782],[720,771],[721,748],[701,733],[684,727]];
+ p.beginPath();outline.forEach(([x,y],i)=>i?p.lineTo(x,y):p.moveTo(x,y));p.closePath();p.clip();p.drawImage(scene,0,0);
+ assets={scene,body,wall,part};el('portrait').getContext('2d').drawImage(pilot,70,45,334,334,0,0,100,100);phase='brief';labels();
+ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;step(dt);render();requestAnimationFrame(frame)}requestAnimationFrame(frame)}
+labels();loadArt().catch(()=>{phase='error';labels()});
+</script></html>
